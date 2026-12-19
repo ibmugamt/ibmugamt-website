@@ -170,17 +170,6 @@ export const LEADERS: LeaderEntry[] = [
     githubUrl: 'https://github.com/karamveer2648',
   },
   {
-    id: 'aditi-deshmukh',
-    name: 'Aditi Deshmukh',
-    initials: 'AD',
-    role: 'Organizer',
-    subtitle: 'Community & Event Coordination',
-    color: '#6929c4',
-    avatarUrl: null,
-    linkedinUrl: 'https://www.linkedin.com/in/aditi-deshmukh-16516b385/',
-    githubUrl: 'https://github.com/aditideshmukh36123-glitch',
-  },
-  {
     id: 'rutuja-ghongade',
     name: 'Rutuja Ghongade',
     initials: 'RG',
@@ -190,6 +179,17 @@ export const LEADERS: LeaderEntry[] = [
     avatarUrl: null,
     linkedinUrl: 'https://www.linkedin.com/in/rutuja-ghongade-899a2b290/',
     githubUrl: 'https://github.com/rutujaaaa20',
+  },
+  {
+    id: 'aditi-deshmukh',
+    name: 'Aditi Deshmukh',
+    initials: 'AD',
+    role: 'Organizer',
+    subtitle: 'Community & Event Coordination',
+    color: '#6929c4',
+    avatarUrl: null,
+    linkedinUrl: 'https://www.linkedin.com/in/aditi-deshmukh-16516b385/',
+    githubUrl: 'https://github.com/aditideshmukh36123-glitch',
   },
 ];
 
