@@ -41,7 +41,8 @@ export function LeadershipSection() {
                     <img
                       src={leader.avatarUrl}
                       alt={leader.name}
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      style={{ objectPosition: leader.objectPosition ?? '50% 20%' }}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       loading="lazy"
                     />
                   ) : (

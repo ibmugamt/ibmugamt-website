@@ -3,6 +3,8 @@
 // Luma events (luma.com/xxu0wdn5, luma.com/u4hx7wj0), and organizers' public GitHub profiles.
 
 import amitKumarYadavImg from '../assets/amit-kumar-yadav.jpg';
+import karamveerImg from '../assets/karamveer-singh-oberoi.jpg';
+import rutujaImg from '../assets/rutuja-ghongade.jpg';
 
 export type EventStatus = 'upcoming' | 'past';
 export type InvolvementType = 'Speak at an Event' | 'Support with a Venue' | 'Volunteer / Sponsor';
@@ -34,6 +36,7 @@ export interface LeaderEntry {
   subtitle?: string;
   color: string;
   avatarUrl: string | null;
+  objectPosition?: string;
   linkedinUrl: string;
   githubUrl: string;
 }
@@ -155,17 +158,19 @@ export const LEADERS: LeaderEntry[] = [
     subtitle: 'Software Developer · MetaMorphoSys Technologies',
     color: '#0f62fe',
     avatarUrl: amitKumarYadavImg,
+    objectPosition: '50% 10%',
     linkedinUrl: 'https://www.linkedin.com/in/amityadav72',
     githubUrl: 'https://github.com/amityadav72',
   },
   {
     id: 'karamveer-singh-oberoi',
-    name: 'Karamveer Singh Oberoi',
+    name: 'Karamveer Oberoi',
     initials: 'KO',
     role: 'Organizer',
-    subtitle: 'Associate Software Developer',
+    subtitle: 'Junior Software Developer · Gyanvix',
     color: '#003a6d',
-    avatarUrl: null,
+    avatarUrl: karamveerImg,
+    objectPosition: '50% 18%',
     linkedinUrl: 'https://www.linkedin.com/in/karamveersinghoberoi2648',
     githubUrl: 'https://github.com/karamveer2648',
   },
@@ -174,9 +179,10 @@ export const LEADERS: LeaderEntry[] = [
     name: 'Rutuja Ghongade',
     initials: 'RG',
     role: 'Organizer',
-    subtitle: 'Community & Outreach',
+    subtitle: 'Associate Software Developer · Virtous',
     color: '#9f1853',
-    avatarUrl: null,
+    avatarUrl: rutujaImg,
+    objectPosition: '50% 34%',
     linkedinUrl: 'https://www.linkedin.com/in/rutuja-ghongade-899a2b290/',
     githubUrl: 'https://github.com/rutujaaaa20',
   },
