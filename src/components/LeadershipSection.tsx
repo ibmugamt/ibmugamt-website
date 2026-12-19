@@ -32,17 +32,21 @@ export function LeadershipSection() {
           {LEADERS.map((leader, idx) => (
             <SectionReveal key={leader.id} delay={idx * 0.06} className="h-full">
               <article className="group flex h-full flex-col bg-[var(--cds-layer-02)] transition-colors hover:bg-[var(--cds-layer-hover)]">
-                {/* Consistent square portrait / monogram frame */}
+                {/* Uniform portrait height across all organizer cards */}
                 <div
                   style={{ backgroundColor: leader.avatarUrl ? '#e0e0e0' : leader.color }}
-                  className="relative flex aspect-square w-full items-center justify-center overflow-hidden"
+                  className="relative flex h-[300px] w-full items-center justify-center overflow-hidden sm:h-[310px]"
                 >
                   {leader.avatarUrl ? (
                     <img
                       src={leader.avatarUrl}
                       alt={leader.name}
-                      style={{ objectPosition: leader.objectPosition ?? '50% 20%' }}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      style={{
+                        objectPosition: leader.objectPosition ?? '50% 20%',
+                        transformOrigin: leader.objectPosition ?? '50% 20%',
+                        transform: leader.imageScale ? `scale(${leader.imageScale})` : undefined,
+                      }}
+                      className="h-full w-full object-cover transition-transform duration-500"
                       loading="lazy"
                     />
                   ) : (

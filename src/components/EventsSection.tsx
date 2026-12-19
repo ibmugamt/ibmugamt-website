@@ -119,11 +119,11 @@ export function EventsSection() {
                   transition={{ duration: 0.28, ease: CARBON_ENTRANCE }}
                   className="group flex h-full flex-col border border-[var(--cds-border-subtle)] bg-[var(--cds-layer-01)] transition-colors hover:border-[#0f62fe]"
                 >
-                  {/* Compact pure image frame — zero text overlays */}
+                  {/* Uniform image height — pure unedited image, zero overlays */}
                   <div
-                    className={`aspect-[16/9] w-full overflow-hidden border-b border-[var(--cds-border-subtle)] ${
+                    className={`h-[230px] w-full overflow-hidden border-b border-[var(--cds-border-subtle)] sm:h-[250px] ${
                       isBob
-                        ? 'bg-gradient-to-b from-[#a5a3ca] via-[#c1c0dc] to-[#595860]'
+                        ? 'bg-gradient-to-b from-[#a5a3ca] via-[#c1c0dc] to-[#595860] py-2'
                         : 'bg-[#0b1f4d]'
                     }`}
                   >

@@ -127,7 +127,7 @@ export function Hero({ ready }: HeroProps) {
           transition={{ duration: 0.7, delay: 0.18, ease: CARBON_ENTRANCE }}
           className="lg:col-span-5"
         >
-          <div className="mx-auto w-full max-w-[420px]">
+          <div className="mx-auto w-full max-w-[380px]">
             <div
               ref={frameRef}
               onMouseMove={handleMove}

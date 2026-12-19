@@ -37,6 +37,7 @@ export interface LeaderEntry {
   color: string;
   avatarUrl: string | null;
   objectPosition?: string;
+  imageScale?: number;
   linkedinUrl: string;
   githubUrl: string;
 }
@@ -158,7 +159,8 @@ export const LEADERS: LeaderEntry[] = [
     subtitle: 'Software Developer · MetaMorphoSys Technologies',
     color: '#0f62fe',
     avatarUrl: amitKumarYadavImg,
-    objectPosition: '50% 10%',
+    objectPosition: '50% 14%',
+    imageScale: 1,
     linkedinUrl: 'https://www.linkedin.com/in/amityadav72',
     githubUrl: 'https://github.com/amityadav72',
   },
@@ -171,6 +173,7 @@ export const LEADERS: LeaderEntry[] = [
     color: '#003a6d',
     avatarUrl: karamveerImg,
     objectPosition: '50% 18%',
+    imageScale: 1.08,
     linkedinUrl: 'https://www.linkedin.com/in/karamveersinghoberoi2648',
     githubUrl: 'https://github.com/karamveer2648',
   },
@@ -182,7 +185,8 @@ export const LEADERS: LeaderEntry[] = [
     subtitle: 'Associate Software Developer · Virtous',
     color: '#9f1853',
     avatarUrl: rutujaImg,
-    objectPosition: '50% 34%',
+    objectPosition: '50% 38%',
+    imageScale: 1.45,
     linkedinUrl: 'https://www.linkedin.com/in/rutuja-ghongade-899a2b290/',
     githubUrl: 'https://github.com/rutujaaaa20',
   },
