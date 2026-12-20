@@ -185,7 +185,7 @@ export const LEADERS: LeaderEntry[] = [
     name: 'Karamveer Oberoi',
     initials: 'KO',
     role: 'Organizer',
-    subtitle: 'Junior Software Developer · Gyanvix',
+    subtitle: 'Product Engineer · Gyanvix',
     color: '#003a6d',
     avatarUrl: karamveerImg,
     objectPosition: '50% 18%',
