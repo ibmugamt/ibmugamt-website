@@ -2,12 +2,17 @@
 
 Simple, clean React showcase for **IBM User Group Amravati** (`@ibmugamt`).
 
+**Live Site (GitHub Pages):** https://ibmugamt.github.io/ibmugamt-website/
+
 ## Run Locally
 ```bash
 npm install
 npm run dev
 npm run build
 ```
+
+## Deployment
+Automatic deployment to GitHub Pages is configured via `.github/workflows/deploy.yml` on every push to `main`. In GitHub repository **Settings → Pages**, set **Source** to **GitHub Actions**.
 
 ## Structure
 - `src/data/communityData.ts` — All editable chapter info, events, team members, and links.

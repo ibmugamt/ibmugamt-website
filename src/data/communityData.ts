@@ -5,6 +5,9 @@
 import amitKumarYadavImg from '../assets/amit-kumar-yadav.jpg';
 import karamveerImg from '../assets/karamveer-singh-oberoi.jpg';
 import rutujaImg from '../assets/rutuja-ghongade.jpg';
+import aditiImg from '../assets/aditi-deshmukh.jpg';
+import techConnectPhoto from '../assets/ibm-tech-connect.jpg';
+import ibmBobPhoto from '../assets/ibm-bob.jpg';
 
 export type EventStatus = 'upcoming' | 'past';
 export type InvolvementType = 'Speak at an Event' | 'Support with a Venue' | 'Volunteer / Sponsor';
@@ -24,7 +27,8 @@ export interface EventEntry {
   host: string;
   linkLabel: string;
   linkUrl: string;
-  image: 'dev-conf' | 'ibm-bob';
+  image: 'dev-conf' | 'tech-connect';
+  imagePosition?: string;
   imageAlt: string;
 }
 
@@ -54,6 +58,17 @@ export interface FaqEntry {
   id: string;
   question: string;
   answer: string;
+}
+
+export interface PastMoment {
+  id: string;
+  eventTitle: string;
+  dateLabel: string;
+  caption: string;
+  image: string;
+  imageAlt: string;
+  fit: 'cover' | 'contain';
+  objectPosition?: string;
 }
 
 export interface ResourceLink {
@@ -145,8 +160,9 @@ export const EVENTS: EventEntry[] = [
     host: 'IBM User Group Amravati · Amit Kumar Yadav',
     linkLabel: 'View on Luma',
     linkUrl: 'https://luma.com/u4hx7wj0',
-    image: 'ibm-bob',
-    imageAlt: 'IBM Bob figure representing the IBM Tech Connect session',
+    image: 'tech-connect',
+    imagePosition: '50% 32%',
+    imageAlt: 'Amit Kumar Yadav speaking at IBM Tech Connect in Amravati',
   },
 ];
 
@@ -197,7 +213,9 @@ export const LEADERS: LeaderEntry[] = [
     role: 'Organizer',
     subtitle: 'Community & Event Coordination',
     color: '#6929c4',
-    avatarUrl: null,
+    avatarUrl: aditiImg,
+    objectPosition: '50% 18%',
+    imageScale: 1,
     linkedinUrl: 'https://www.linkedin.com/in/aditi-deshmukh-16516b385/',
     githubUrl: 'https://github.com/aditideshmukh36123-glitch',
   },
@@ -266,6 +284,29 @@ export const FAQS: FaqEntry[] = [
     question: 'How do I pitch a talk or offer a venue?',
     answer:
       'Hit one of the options in “Get involved” above, copy the quick note it builds, and drop it to us on LinkedIn or IBM Community.',
+  },
+];
+
+export const PAST_EVENT_MOMENTS: PastMoment[] = [
+  {
+    id: 'tech-connect-session',
+    eventTitle: 'IBM Tech Connect',
+    dateLabel: 'Nov 28, 2026',
+    caption: 'Live walkthrough on AI-powered IDEs and developer workflows.',
+    image: techConnectPhoto,
+    imageAlt: 'Amit Kumar Yadav speaking at IBM Tech Connect in Amravati',
+    fit: 'cover',
+    objectPosition: '50% 30%',
+  },
+  {
+    id: 'tech-connect-ibm-bob',
+    eventTitle: 'IBM Tech Connect',
+    dateLabel: 'Nov 28, 2026',
+    caption: 'IBM Bob — AI-powered coding partner explored during the meetup.',
+    image: ibmBobPhoto,
+    imageAlt: 'IBM Bob figure from the IBM Tech Connect session',
+    fit: 'contain',
+    objectPosition: '50% 50%',
   },
 ];
 
