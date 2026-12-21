@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ibmugamt.github.io/ibmugamt-website/sitemap.xml
+

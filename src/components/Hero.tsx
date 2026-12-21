@@ -89,9 +89,9 @@ export function Hero({ ready }: HeroProps) {
             initial={{ opacity: 0, y: 12 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
             transition={{ duration: 0.5, delay: 0.26, ease: CARBON_ENTRANCE }}
-            className="mt-6 max-w-[42ch] text-[19px] font-light leading-[1.55] text-[var(--cds-text-secondary)]"
+            className="mt-6 max-w-[46ch] text-[19px] font-light leading-[1.55] text-[var(--cds-text-secondary)]"
           >
-            Free meetups on AI, IBM Cloud, and modern engineering.
+            A developer community in Amravati for talks, workshops, conferences, and hands-on building with AI, IBM Bob, and IBM Cloud.
           </motion.p>
 
           <motion.div

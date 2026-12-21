@@ -84,7 +84,7 @@ export const CHAPTER = {
   location: 'Amravati, Maharashtra',
   region: 'Vidarbha, India',
   tagline:
-    'A local developer community in Amravati learning IBM Cloud, building with AI tools like IBM Bob, and talking real-world engineering — free and open to everyone.',
+    'A local developer community in Amravati bringing people together for talks, hands-on workshops, conferences, and real-world engineering with AI, IBM Bob, and IBM Cloud.',
   about:
     'We started IBM User Group Amravati to get developers and curious builders across Vidarbha in the same room. No gatekeeping and no paid tickets — just honest talks, live demos, and good conversations around cloud, AI, and shipping software.',
   links: {
