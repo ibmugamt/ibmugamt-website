@@ -3,7 +3,7 @@
 
 Simple, clean React showcase for **IBM User Group Amravati** (`@ibmugamt`).
 
-**Live Site (GitHub Pages):** https://ibmugamt.github.io/ibmugamt-website/
+**Live Site:** https://ibmugamt.tech/
 
 ## Run Locally
 ```bash
