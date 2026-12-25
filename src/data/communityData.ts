@@ -250,27 +250,57 @@ export const INVOLVEMENT_OPTIONS: InvolvementOption[] = [
 export const FAQS: FaqEntry[] = [
   {
     id: 'who-can-join',
-    question: 'Who can attend?',
+    question: 'Who can join IBM User Group Amravati?',
     answer:
-      'Anyone curious about software, AI, or cloud — whether you’re just starting out or have been shipping code for years.',
+      'Anyone curious about software, AI, cloud, or modern engineering — whether you’re just getting started or have been building and shipping code for years.',
   },
   {
     id: 'cost',
-    question: 'Is there any ticket fee?',
+    question: 'Are events free to attend?',
     answer:
-      'Nope. Everything we run is free — just RSVP on Luma so we can plan seating properly.',
+      'Yes. Joining the community and attending our talks, workshops, conferences, and meetups is free — just RSVP on Luma so we can plan seating properly.',
   },
   {
-    id: 'venue-details',
-    question: 'Where are meetups held?',
+    id: 'experience',
+    question: 'Do I need prior experience with IBM tools or cloud?',
     answer:
-      'Exact addresses, entry gates, and timings are always posted on the Luma page for each event.',
+      'Not at all. Most sessions include clear context, live walkthroughs, and open Q&A, so you can follow along even if you’re exploring IBM Bob or IBM Cloud for the first time.',
   },
   {
-    id: 'contribute',
-    question: 'How do I pitch a talk or offer a venue?',
+    id: 'location-updates',
+    question: 'Where are events held, and how do I stay updated?',
     answer:
-      'Hit one of the options in “Get involved” above, copy the quick note it builds, and drop it to us on LinkedIn or IBM Community.',
+      'We’re based in Amravati, Maharashtra (Vidarbha). Exact venue addresses, check-in details, and timings are always published on each event’s Luma page. Subscribe at luma.com/ibmugamt and follow us on LinkedIn or IBM Community for announcements.',
+  },
+  {
+    id: 'what-to-bring',
+    question: 'What should I bring to a session or workshop?',
+    answer:
+      'Bring your Luma RSVP confirmation and a charged laptop if the event includes hands-on labs. Any specific setup steps or prerequisites are posted in advance on the Luma event page.',
+  },
+  {
+    id: 'speak',
+    question: 'Can first-time speakers propose a talk?',
+    answer:
+      'Definitely. Whether it’s a 20-minute lightning talk, a live demo, or a 45-minute deep dive, submit your idea under “Get involved → Speak at an event.” Our team is happy to help you shape the session.',
+  },
+  {
+    id: 'venue-volunteer',
+    question: 'How can I offer a venue, volunteer, or support an event?',
+    answer:
+      'Use the “Get involved” section above to share venue details, sign up for event volunteering, or offer refreshments and swag support. Your message goes straight to our organizing team, and we’ll follow up directly.',
+  },
+  {
+    id: 'official',
+    question: 'Is this an official IBM Corporation website?',
+    answer:
+      'No. IBM User Group Amravati is an independent, community-led user group hosted on IBM Community and run by local developers and organizers in Amravati.',
+  },
+  {
+    id: 'privacy',
+    question: 'How is my privacy handled on this site?',
+    answer:
+      'Visitor analytics are strictly opt-in — nothing is tracked if you click Decline. When you submit a form, your details are used only by the organizing team to follow up about community events. You can change your choice anytime using the Privacy Policy link in the footer.',
   },
 ];
 

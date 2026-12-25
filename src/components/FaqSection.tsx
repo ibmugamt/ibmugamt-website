@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
-import { FAQS } from '../data/communityData';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { CHAPTER, FAQS } from '../data/communityData';
 import { CARBON_PRODUCTIVE, SectionReveal } from './CarbonMotion';
 
 export function FaqSection() {
@@ -19,8 +19,18 @@ export function FaqSection() {
               Common questions
             </h2>
             <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--cds-text-secondary)]">
-              A few things people usually ask before dropping in.
+              Answers to the things people usually ask before joining, speaking, or supporting an
+              event.
             </p>
+            <a
+              href={CHAPTER.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--cds-link)] hover:text-[var(--cds-link-hover)]"
+            >
+              <span>Still have a question? Ask on LinkedIn</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
           </SectionReveal>
 
           <SectionReveal delay={0.06} className="border-t border-[var(--cds-border-strong)] lg:col-span-8">
