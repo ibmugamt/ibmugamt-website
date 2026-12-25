@@ -166,12 +166,11 @@ export function PrivacyConsent({
                   <h4 className="font-medium text-[#161616]">1. Visitor analytics (opt-in only)</h4>
                   <p className="mt-1">
                     Only if you click <strong>Accept &amp; Continue</strong>, we store a random
-                    anonymous visitor ID in your browser and send a single session entry to our
-                    organizers’ private Google Sheet with: referral platform (e.g. LinkedIn,
-                    WhatsApp, Luma, Direct), UTM parameters, landing path, device type, operating
-                    system, browser, screen resolution, language, and timezone. We do{' '}
-                    <strong>not</strong> collect your IP address, cookies for advertising, or sell
-                    any data.
+                    anonymous visitor ID in your browser and record basic session analytics stored
+                    privately by the organizing team: referral platform (e.g. LinkedIn, WhatsApp,
+                    Luma, Direct), UTM parameters, landing path, device type, operating system,
+                    browser, screen resolution, language, and timezone. We do <strong>not</strong>{' '}
+                    collect your IP address, use advertising cookies, or sell any data.
                   </p>
                 </div>
 
@@ -181,8 +180,8 @@ export function PrivacyConsent({
                     When you submit the <strong>Speak at an event</strong>,{' '}
                     <strong>Support with a venue</strong>, or <strong>Volunteer / Sponsor</strong>{' '}
                     form, the details you type (name, email, phone, profile links, and message) are
-                    saved solely in our organizers’ private Google Sheet so the team can contact
-                    you about IBM UG Amravati events.
+                    stored privately and used solely by the organizing team to follow up about IBM
+                    UG Amravati events.
                   </p>
                 </div>
 

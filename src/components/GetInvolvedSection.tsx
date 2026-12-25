@@ -73,7 +73,7 @@ export function GetInvolvedSection() {
 
   // Submission state
   const [submitting, setSubmitting] = useState(false);
-  const [submittedSheet, setSubmittedSheet] = useState<string | null>(null);
+  const [submittedMsg, setSubmittedMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [fallbackSummary, setFallbackSummary] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -105,7 +105,7 @@ export function GetInvolvedSection() {
     setRole(VOLUNTEER_ROLES[0]);
     setPriorExperience('');
     setSubmitting(false);
-    setSubmittedSheet(null);
+    setSubmittedMsg(null);
     setErrorMsg(null);
     setFallbackSummary(null);
     setCopied(false);
@@ -120,7 +120,8 @@ export function GetInvolvedSection() {
     const sourceUrl = window.location.href;
     if (modalType === 'Speak at an Event') {
       return {
-        sheetLabel: 'Speakers',
+        successCopy:
+          'Your talk proposal has been received. Our organizing team will review it and get back to you soon.',
         data: {
           type: 'speaker',
           name: name.trim(),
@@ -140,7 +141,8 @@ export function GetInvolvedSection() {
 
     if (modalType === 'Support with a Venue') {
       return {
-        sheetLabel: 'Venue Partners',
+        successCopy:
+          'Your venue details have been received. Our organizing team will review them and reach out to you soon.',
         data: {
           type: 'venue',
           name: name.trim(),
@@ -158,7 +160,8 @@ export function GetInvolvedSection() {
     }
 
     return {
-      sheetLabel: 'Volunteers',
+      successCopy:
+        'Your request to support the community has been received. Our organizing team will get back to you soon.',
       data: {
         type: 'volunteer',
         name: name.trim(),
@@ -186,14 +189,14 @@ export function GetInvolvedSection() {
     setSubmitting(true);
     setErrorMsg(null);
 
-    const { sheetLabel, data } = buildPayload();
+    const { successCopy, data } = buildPayload();
     const readable = `IBM UG Amravati — ${modalType}\n${buildReadableText(data)}`;
 
     if (!isSheetsConfigured()) {
       setSubmitting(false);
       setFallbackSummary(readable);
       setErrorMsg(
-        'Form endpoint is not connected yet. Copy your details below and message us on LinkedIn or IBM Community.'
+        'Form submissions are temporarily unavailable. Copy your details below and message us on LinkedIn or IBM Community.'
       );
       return;
     }
@@ -202,7 +205,7 @@ export function GetInvolvedSection() {
     setSubmitting(false);
 
     if (result.ok) {
-      setSubmittedSheet(sheetLabel);
+      setSubmittedMsg(successCopy);
     } else {
       setFallbackSummary(readable);
       setErrorMsg(
@@ -339,17 +342,15 @@ export function GetInvolvedSection() {
                 </button>
               </div>
 
-              {submittedSheet ? (
+              {submittedMsg ? (
                 <div>
                   <div className="space-y-4 p-8 text-center">
                     <CheckCircle2 className="mx-auto h-10 w-10 text-[#198038]" />
                     <h4 className="text-[20px] font-medium text-[#161616]">
-                      Submission received!
+                      Thank you, {name}!
                     </h4>
                     <p className="mx-auto max-w-[44ch] text-[14px] leading-[1.6] text-[#525252]">
-                      Thanks for reaching out, <strong>{name}</strong>. Your details have been
-                      saved to our <strong>{submittedSheet}</strong> sheet, and our organizers will
-                      get back to you soon.
+                      {submittedMsg}
                     </p>
                   </div>
                   <div className="grid grid-cols-1 border-t border-[#e0e0e0]">
