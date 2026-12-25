@@ -20,6 +20,18 @@ import {
 } from '../data/communityData';
 import { isSheetsConfigured, submitToSheet } from '../lib/analytics';
 import { CARBON_ENTRANCE, SectionReveal } from './CarbonMotion';
+import { CustomSelect } from './CustomSelect';
+
+const BRAND_SEGMENTS = ['#a56eff', '#0f62fe', '#82cfff', '#d02670'];
+
+const INPUT_CLASS =
+  'mt-1.5 h-11 w-full border-b-2 border-[#8d8d8d] bg-[#f4f4f4] px-3.5 text-[14px] text-[#161616] placeholder-[#8d8d8d] transition-colors hover:border-[#161616] hover:bg-[#ebebeb] focus:border-[#0f62fe] focus:bg-[#edf5ff]/55 focus:outline-none';
+
+const TEXTAREA_CLASS =
+  'mt-1.5 w-full resize-none border-b-2 border-[#8d8d8d] bg-[#f4f4f4] p-3.5 text-[14px] leading-[1.55] text-[#161616] placeholder-[#8d8d8d] transition-colors hover:border-[#161616] hover:bg-[#ebebeb] focus:border-[#0f62fe] focus:bg-[#edf5ff]/55 focus:outline-none';
+
+const LABEL_CLASS =
+  'block font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-[#525252]';
 
 const ICONS: Record<InvolvementType, typeof Mic> = {
   'Speak at an Event': Mic,
@@ -37,6 +49,7 @@ const FORMAT_OPTIONS = [
 const EXPERIENCE_LEVELS = ['First-time speaker', 'Intermediate', 'Experienced speaker'];
 
 const VOLUNTEER_ROLES = [
+  'General Event Volunteering',
   'Event Check-in & Operations',
   'Photography & Videography',
   'Design & Social Media',
@@ -318,16 +331,23 @@ export function GetInvolvedSection() {
               exit={{ opacity: 0, y: 10 }}
               transition={{ duration: 0.24, ease: CARBON_ENTRANCE }}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[90vh] w-full max-w-[620px] overflow-y-auto border border-[#393939] bg-white text-[#161616]"
+              className="flex max-h-[90vh] w-full max-w-[640px] flex-col border border-[#d6d6d6] bg-white text-[#161616] shadow-[0_24px_64px_rgba(22,22,22,0.28)]"
             >
-              <div className="flex items-start justify-between gap-4 border-b border-[#e0e0e0] p-6">
+              {/* Top 4-color IBM UG stripe */}
+              <div aria-hidden="true" className="grid h-[3px] w-full shrink-0 grid-cols-4">
+                {BRAND_SEGMENTS.map((color) => (
+                  <span key={color} style={{ backgroundColor: color }} className="block h-full" />
+                ))}
+              </div>
+
+              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-[#e0e0e0] px-6 py-5 sm:px-7">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#0f62fe]">
-                    IBM UG Amravati
+                  <p className="font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#0f62fe]">
+                    IBM User Group Amravati
                   </p>
                   <h3
                     id="involved-modal-title"
-                    className="mt-1 text-[22px] font-normal text-[#161616]"
+                    className="mt-1 text-[23px] font-light tracking-[-0.015em] text-[#161616]"
                   >
                     {modalType}
                   </h3>
@@ -336,7 +356,7 @@ export function GetInvolvedSection() {
                   type="button"
                   onClick={() => setModalType(null)}
                   aria-label="Close modal"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center border border-[#e0e0e0] text-[#161616] hover:bg-[#f4f4f4]"
+                  className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border border-[#e0e0e0] text-[#161616] transition-colors hover:bg-[#161616] hover:text-white"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -421,108 +441,101 @@ export function GetInvolvedSection() {
                   </div>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit}>
-                  <div className="space-y-4 p-6">
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="inv-name"
-                          className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                        >
-                          Full name *
-                        </label>
-                        <input
-                          id="inv-name"
-                          type="text"
-                          required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Your name"
-                          className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="inv-email"
-                          className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                        >
-                          Email address *
-                        </label>
-                        <input
-                          id="inv-email"
-                          type="email"
-                          required
-                          value={email}
-                          onChange={(e) => setEmail(e.target.value)}
-                          placeholder="you@example.com"
-                          className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
-                        />
-                      </div>
-                    </div>
+                <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
+                  <div className="flex-1 space-y-6 overflow-y-auto px-6 py-6 sm:px-7">
+                    {/* Group 1: Contact Details */}
+                    <div className="space-y-4">
+                      <p className="border-b border-[#e8e8e8] pb-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#0f62fe]">
+                        01 / Contact Details
+                      </p>
 
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label
-                          htmlFor="inv-phone"
-                          className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                        >
-                          Phone / WhatsApp
-                        </label>
-                        <input
-                          id="inv-phone"
-                          type="tel"
-                          value={phone}
-                          onChange={(e) => setPhone(e.target.value)}
-                          placeholder="+91 98XXXXXXXX"
-                          className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
-                        />
-                      </div>
-                      {modalType === 'Support with a Venue' ? (
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div>
-                          <label
-                            htmlFor="inv-org"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
-                            Organization / LinkedIn
+                          <label htmlFor="inv-name" className={LABEL_CLASS}>
+                            Full name *
                           </label>
                           <input
-                            id="inv-org"
+                            id="inv-name"
                             type="text"
-                            value={organization}
-                            onChange={(e) => setOrganization(e.target.value)}
-                            placeholder="Company or profile URL"
-                            className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                            required
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            placeholder="Your name"
+                            className={INPUT_CLASS}
                           />
                         </div>
-                      ) : (
                         <div>
-                          <label
-                            htmlFor="inv-profile"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
-                            {modalType === 'Speak at an Event'
-                              ? 'LinkedIn / Profile URL'
-                              : 'LinkedIn / GitHub URL'}
+                          <label htmlFor="inv-email" className={LABEL_CLASS}>
+                            Email address *
                           </label>
                           <input
-                            id="inv-profile"
-                            type="url"
-                            value={profileUrl}
-                            onChange={(e) => setProfileUrl(e.target.value)}
-                            placeholder="https://linkedin.com/in/..."
-                            className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                            id="inv-email"
+                            type="email"
+                            required
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            placeholder="you@example.com"
+                            className={INPUT_CLASS}
                           />
                         </div>
-                      )}
+                      </div>
+
+                      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <div>
+                          <label htmlFor="inv-phone" className={LABEL_CLASS}>
+                            Phone / WhatsApp
+                          </label>
+                          <input
+                            id="inv-phone"
+                            type="tel"
+                            value={phone}
+                            onChange={(e) => setPhone(e.target.value)}
+                            placeholder="+91 98XXXXXXXX"
+                            className={INPUT_CLASS}
+                          />
+                        </div>
+                        {modalType === 'Support with a Venue' ? (
+                          <div>
+                            <label htmlFor="inv-org" className={LABEL_CLASS}>
+                              Organization / LinkedIn
+                            </label>
+                            <input
+                              id="inv-org"
+                              type="text"
+                              value={organization}
+                              onChange={(e) => setOrganization(e.target.value)}
+                              placeholder="Company or profile URL"
+                              className={INPUT_CLASS}
+                            />
+                          </div>
+                        ) : (
+                          <div>
+                            <label htmlFor="inv-profile" className={LABEL_CLASS}>
+                              {modalType === 'Speak at an Event'
+                                ? 'LinkedIn / Profile URL'
+                                : 'LinkedIn / GitHub URL'}
+                            </label>
+                            <input
+                              id="inv-profile"
+                              type="url"
+                              value={profileUrl}
+                              onChange={(e) => setProfileUrl(e.target.value)}
+                              placeholder="https://linkedin.com/in/..."
+                              className={INPUT_CLASS}
+                            />
+                          </div>
+                        )}
+                      </div>
                     </div>
 
                     {modalType === 'Speak at an Event' && (
-                      <>
+                      <div className="space-y-4">
+                        <p className="border-b border-[#e8e8e8] pb-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#0f62fe]">
+                          02 / Session Details
+                        </p>
+
                         <div>
-                          <label
-                            htmlFor="inv-org-speaker"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
+                          <label htmlFor="inv-org-speaker" className={LABEL_CLASS}>
                             Company / Current Role
                           </label>
                           <input
@@ -531,15 +544,12 @@ export function GetInvolvedSection() {
                             value={organization}
                             onChange={(e) => setOrganization(e.target.value)}
                             placeholder="e.g., Software Developer · Acme Tech"
-                            className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                            className={INPUT_CLASS}
                           />
                         </div>
 
                         <div>
-                          <label
-                            htmlFor="inv-topic"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
+                          <label htmlFor="inv-topic" className={LABEL_CLASS}>
                             Talk topic / title *
                           </label>
                           <input
@@ -549,58 +559,29 @@ export function GetInvolvedSection() {
                             value={topic}
                             onChange={(e) => setTopic(e.target.value)}
                             placeholder="e.g., Building Agentic Workflows with IBM Bob"
-                            className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                            className={INPUT_CLASS}
                           />
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                          <div>
-                            <label
-                              htmlFor="inv-format"
-                              className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                            >
-                              Session format
-                            </label>
-                            <select
-                              id="inv-format"
-                              value={format}
-                              onChange={(e) => setFormat(e.target.value)}
-                              className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
-                            >
-                              {FORMAT_OPTIONS.map((opt) => (
-                                <option key={opt} value={opt}>
-                                  {opt}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                          <div>
-                            <label
-                              htmlFor="inv-exp"
-                              className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                            >
-                              Speaking experience
-                            </label>
-                            <select
-                              id="inv-exp"
-                              value={experienceLevel}
-                              onChange={(e) => setExperienceLevel(e.target.value)}
-                              className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
-                            >
-                              {EXPERIENCE_LEVELS.map((opt) => (
-                                <option key={opt} value={opt}>
-                                  {opt}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
+                          <CustomSelect
+                            id="inv-format"
+                            label="Session format"
+                            value={format}
+                            options={FORMAT_OPTIONS}
+                            onChange={setFormat}
+                          />
+                          <CustomSelect
+                            id="inv-exp"
+                            label="Speaking experience"
+                            value={experienceLevel}
+                            options={EXPERIENCE_LEVELS}
+                            onChange={setExperienceLevel}
+                          />
                         </div>
 
                         <div>
-                          <label
-                            htmlFor="inv-summary"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
+                          <label htmlFor="inv-summary" className={LABEL_CLASS}>
                             Talk summary &amp; short bio *
                           </label>
                           <textarea
@@ -610,20 +591,21 @@ export function GetInvolvedSection() {
                             value={summaryText}
                             onChange={(e) => setSummaryText(e.target.value)}
                             placeholder="What attendees will learn and a line about you..."
-                            className="mt-1.5 w-full resize-none border-b border-[#8d8d8d] bg-[#f4f4f4] p-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                            className={TEXTAREA_CLASS}
                           />
                         </div>
-                      </>
+                      </div>
                     )}
 
                     {modalType === 'Support with a Venue' && (
-                      <>
+                      <div className="space-y-4">
+                        <p className="border-b border-[#e8e8e8] pb-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#0f62fe]">
+                          02 / Venue Details
+                        </p>
+
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                           <div>
-                            <label
-                              htmlFor="inv-venue"
-                              className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                            >
+                            <label htmlFor="inv-venue" className={LABEL_CLASS}>
                               Venue name *
                             </label>
                             <input
@@ -633,14 +615,11 @@ export function GetInvolvedSection() {
                               value={venueName}
                               onChange={(e) => setVenueName(e.target.value)}
                               placeholder="Hall, office, or space name"
-                              className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                              className={INPUT_CLASS}
                             />
                           </div>
                           <div>
-                            <label
-                              htmlFor="inv-capacity"
-                              className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                            >
+                            <label htmlFor="inv-capacity" className={LABEL_CLASS}>
                               Seating capacity *
                             </label>
                             <input
@@ -650,16 +629,13 @@ export function GetInvolvedSection() {
                               value={capacity}
                               onChange={(e) => setCapacity(e.target.value)}
                               placeholder="e.g., 100 seats"
-                              className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                              className={INPUT_CLASS}
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label
-                            htmlFor="inv-address"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
+                          <label htmlFor="inv-address" className={LABEL_CLASS}>
                             Area / address in Amravati *
                           </label>
                           <input
@@ -669,15 +645,12 @@ export function GetInvolvedSection() {
                             value={address}
                             onChange={(e) => setAddress(e.target.value)}
                             placeholder="Area, landmark, Amravati"
-                            className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                            className={INPUT_CLASS}
                           />
                         </div>
 
                         <div>
-                          <label
-                            htmlFor="inv-facilities"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
+                          <label htmlFor="inv-facilities" className={LABEL_CLASS}>
                             Facilities available
                           </label>
                           <input
@@ -686,40 +659,29 @@ export function GetInvolvedSection() {
                             value={facilities}
                             onChange={(e) => setFacilities(e.target.value)}
                             placeholder="Projector, mic, Wi-Fi, AC, parking..."
-                            className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                            className={INPUT_CLASS}
                           />
                         </div>
-                      </>
+                      </div>
                     )}
 
                     {modalType === 'Volunteer / Sponsor' && (
-                      <>
-                        <div>
-                          <label
-                            htmlFor="inv-role"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
-                            Preferred role / support *
-                          </label>
-                          <select
-                            id="inv-role"
-                            value={role}
-                            onChange={(e) => setRole(e.target.value)}
-                            className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
-                          >
-                            {VOLUNTEER_ROLES.map((opt) => (
-                              <option key={opt} value={opt}>
-                                {opt}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
+                      <div className="space-y-4">
+                        <p className="border-b border-[#e8e8e8] pb-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.14em] text-[#0f62fe]">
+                          02 / Support Details
+                        </p>
+
+                        <CustomSelect
+                          id="inv-role"
+                          label="Preferred role / support"
+                          required
+                          value={role}
+                          options={VOLUNTEER_ROLES}
+                          onChange={setRole}
+                        />
 
                         <div>
-                          <label
-                            htmlFor="inv-prior"
-                            className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                          >
+                          <label htmlFor="inv-prior" className={LABEL_CLASS}>
                             Prior experience / skills
                           </label>
                           <input
@@ -727,18 +689,15 @@ export function GetInvolvedSection() {
                             type="text"
                             value={priorExperience}
                             onChange={(e) => setPriorExperience(e.target.value)}
-                            placeholder="e.g., Managed event check-in, Canva, photography..."
-                            className="mt-1.5 h-10 w-full border-b border-[#8d8d8d] bg-[#f4f4f4] px-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                            placeholder="e.g., Event check-in, Canva, photography..."
+                            className={INPUT_CLASS}
                           />
                         </div>
-                      </>
+                      </div>
                     )}
 
                     <div>
-                      <label
-                        htmlFor="inv-notes"
-                        className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#525252]"
-                      >
+                      <label htmlFor="inv-notes" className={LABEL_CLASS}>
                         Availability / additional notes
                       </label>
                       <textarea
@@ -747,24 +706,25 @@ export function GetInvolvedSection() {
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Preferred dates, weekends, or anything else we should know..."
-                        className="mt-1.5 w-full resize-none border-b border-[#8d8d8d] bg-[#f4f4f4] p-3 text-[14px] text-[#161616] focus:border-[#0f62fe] focus:outline-none"
+                        className={TEXTAREA_CLASS}
                       />
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 border-t border-[#e0e0e0]">
+                  {/* Pinned full-width bottom action bar */}
+                  <div className="grid shrink-0 grid-cols-2 border-t border-[#e0e0e0]">
                     <button
                       type="button"
                       disabled={submitting}
                       onClick={() => setModalType(null)}
-                      className="h-12 cursor-pointer bg-[#f4f4f4] px-5 text-left text-[14px] text-[#161616] hover:bg-[#e8e8e8] disabled:opacity-60"
+                      className="h-13 cursor-pointer bg-[#f4f4f4] px-6 text-left text-[14px] font-medium text-[#161616] transition-colors hover:bg-[#e8e8e8] disabled:opacity-60"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex h-12 cursor-pointer items-center justify-between bg-[#0f62fe] px-5 text-left text-[14px] font-medium text-white hover:bg-[#0353e9] disabled:opacity-75"
+                      className="inline-flex h-13 cursor-pointer items-center justify-between bg-[#0f62fe] px-6 text-left text-[14px] font-medium text-white transition-colors hover:bg-[#0353e9] disabled:opacity-75"
                     >
                       <span>{submitting ? 'Submitting…' : 'Submit'}</span>
                       {submitting ? (

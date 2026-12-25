@@ -237,13 +237,13 @@ export const INVOLVEMENT_OPTIONS: InvolvementOption[] = [
     id: 'Volunteer / Sponsor',
     title: 'Volunteer or sponsor',
     summary:
-      'Every meetup needs hands on the ground — plus snacks, badges, or swag always make a long tech day better.',
+      'Every meetup needs hands on the ground — volunteer your time, or support snacks, badges, or swag to keep events running smoothly.',
     points: [
-      'Help with check-in, photos, design, or AV setup',
+      'Volunteer for check-in, photos, design, or AV setup',
       'Support refreshments, printed badges, or stickers',
       'Work directly with our organizing crew',
     ],
-    ctaLabel: 'Support the group',
+    ctaLabel: 'Volunteer / Support',
   },
 ];
 
