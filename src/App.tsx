@@ -9,10 +9,12 @@ import { LeadershipSection } from './components/LeadershipSection';
 import { GetInvolvedSection } from './components/GetInvolvedSection';
 import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
+import { PrivacyConsent } from './components/PrivacyConsent';
 import { ScrollRule } from './components/CarbonMotion';
 
 export function App() {
   const [heroReady, setHeroReady] = useState(false);
+  const [policyOpen, setPolicyOpen] = useState(false);
 
   const handleRevealStart = useCallback(() => {
     setHeroReady(true);
@@ -32,7 +34,13 @@ export function App() {
           <GetInvolvedSection />
           <FaqSection />
         </main>
-        <Footer />
+        <Footer onOpenPrivacy={() => setPolicyOpen(true)} />
+        <PrivacyConsent
+          ready={heroReady}
+          policyOpen={policyOpen}
+          onOpenPolicy={() => setPolicyOpen(true)}
+          onClosePolicy={() => setPolicyOpen(false)}
+        />
       </div>
     </MotionConfig>
   );

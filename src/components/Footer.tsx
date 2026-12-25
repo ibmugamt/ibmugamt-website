@@ -10,7 +10,11 @@ const SOCIAL_LINKS = [
   { label: 'GitHub', href: CHAPTER.links.github },
 ];
 
-export function Footer() {
+interface FooterProps {
+  onOpenPrivacy: () => void;
+}
+
+export function Footer({ onOpenPrivacy }: FooterProps) {
   return (
     <footer id="links" className="bg-[#161616] text-white">
       {/* Useful links strip */}
@@ -51,7 +55,14 @@ export function Footer() {
           <ChapterLogo onDark />
           <p className="mt-3 text-[12.5px] text-[#a8a8a8]">
             Built and run by developers in {CHAPTER.location}. Independent group — not an official
-            IBM corporate site.
+            IBM corporate site.{' '}
+            <button
+              type="button"
+              onClick={onOpenPrivacy}
+              className="cursor-pointer text-[#78a9ff] underline underline-offset-4 hover:text-[#a6c8ff]"
+            >
+              Privacy Policy
+            </button>
           </p>
         </div>
 

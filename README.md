@@ -21,9 +21,11 @@ Automatic deployment to GitHub Pages is configured via `.github/workflows/deploy
 - `src/components/Header.tsx` — Clean top navigation with mobile drawer and Luma link.
 - `src/components/Hero.tsx` — Chapter overview and primary links.
 - `src/components/AboutSection.tsx` — Group summary and 3 focus areas.
-- `src/components/EventsSection.tsx` — Upcoming and Past events with clean side-by-side image and details layout.
+- `src/components/EventsSection.tsx` — Upcoming and Past events with filter tabs.
 - `src/components/LeadershipSection.tsx` — Core team organizers.
-- `src/components/GetInvolvedSection.tsx` — Speak at an event, support with a venue, and volunteer/sponsor inquiry modal.
+- `src/components/GetInvolvedSection.tsx` — Speak at an event, venue partner, and volunteer forms connected to Google Sheets (`Code.gs`).
+- `src/components/PrivacyConsent.tsx` — Opt-in Privacy Policy banner, modal, and consent-first visitor tracking.
+- `google-apps-script/Code.gs` — Google Apps Script backend (`Speakers`, `Venue Partners`, `Volunteers`, and `Visitors` tabs). See `google-apps-script/README.md` for setup steps.
 - `src/components/FaqSection.tsx` — Common questions accordion.
 - `src/components/Footer.tsx` — Official resources, direct chapter links (IBM Community, Luma, LinkedIn, GitHub), and disclaimer.
 
