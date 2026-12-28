@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { ChapterLogo } from './ChapterLogo';
 import { CHAPTER } from '../data/communityData';
 import { CARBON_PRODUCTIVE } from './CarbonMotion';
+import type { ActivePage } from '../App';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -13,8 +14,19 @@ const NAV_LINKS = [
   { label: 'Links', href: '#links' },
 ];
 
-export function Header() {
+interface HeaderProps {
+  activePage?: ActivePage;
+  onNavigatePage: (target: ActivePage, sectionHash?: string) => void;
+}
+
+export function Header({ onNavigatePage }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleSectionClick = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    onNavigatePage('home', href === '#top' ? undefined : href);
+  };
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[var(--cds-border-subtle)] bg-[var(--cds-bg)] text-[var(--cds-text-primary)]">
@@ -22,6 +34,7 @@ export function Header() {
         <div className="flex items-stretch">
           <a
             href="#top"
+            onClick={(e) => handleSectionClick(e, '#top')}
             className="flex items-center border-r border-[var(--cds-border-subtle)] px-4 transition-colors hover:bg-[var(--cds-layer-01)] sm:px-6"
             aria-label="IBM UG Amravati home"
           >
@@ -33,6 +46,7 @@ export function Header() {
               <a
                 key={link.href}
                 href={link.href}
+                onClick={(e) => handleSectionClick(e, link.href)}
                 className="flex items-center px-5 text-[13.5px] text-[var(--cds-text-secondary)] transition-colors hover:bg-[var(--cds-layer-01)] hover:text-[var(--cds-text-primary)]"
               >
                 {link.label}
@@ -78,7 +92,7 @@ export function Header() {
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMobileOpen(false)}
+                  onClick={(e) => handleSectionClick(e, link.href)}
                   className="flex items-center px-5 py-3.5 text-[15px] text-[var(--cds-text-primary)] hover:bg-[var(--cds-layer-01)]"
                 >
                   {link.label}

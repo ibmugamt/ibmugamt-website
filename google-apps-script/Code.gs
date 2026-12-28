@@ -40,8 +40,12 @@ const SHEETS = {
       'Talk Topic',
       'Session Format',
       'Experience Level',
-      'Talk Summary / Bio',
+      'Talk Summary',
+      'Speaker Bio',
+      'AV / Technical Needs',
       'Availability / Notes',
+      'Terms Accepted',
+      'Terms Accepted At',
       'Source URL',
     ],
   },
@@ -59,6 +63,8 @@ const SHEETS = {
       'Seating Capacity',
       'Facilities Available',
       'Availability / Notes',
+      'Terms Accepted',
+      'Terms Accepted At',
       'Source URL',
     ],
   },
@@ -74,6 +80,8 @@ const SHEETS = {
       'Preferred Role / Support',
       'Prior Experience',
       'Availability / Notes',
+      'Terms Accepted',
+      'Terms Accepted At',
       'Source URL',
     ],
   },
@@ -173,6 +181,12 @@ function doPost(e) {
       if (!hasText_(payload.name) || !hasText_(payload.email) || !hasText_(payload.topic)) {
         return jsonResponse_({ ok: false, error: 'Name, email, and talk topic are required.' });
       }
+      if (String(payload.termsAccepted || '').toLowerCase() !== 'yes') {
+        return jsonResponse_({
+          ok: false,
+          error: 'You must agree to the Speaker Terms & Conditions before submitting.',
+        });
+      }
       const sheet = getOrCreateSheet_(ss, SHEETS.speaker);
       sheet.appendRow([
         now,
@@ -185,7 +199,11 @@ function doPost(e) {
         safe_(payload.format),
         safe_(payload.experienceLevel),
         safe_(payload.summary),
+        safe_(payload.bio),
+        safe_(payload.avRequirements),
         safe_(payload.notes),
+        safe_(payload.termsAccepted),
+        safe_(payload.termsAcceptedAt),
         safe_(payload.sourceUrl),
       ]);
       return jsonResponse_({ ok: true, sheet: SHEETS.speaker.name });
@@ -194,6 +212,12 @@ function doPost(e) {
     if (type === 'venue') {
       if (!hasText_(payload.name) || !hasText_(payload.email) || !hasText_(payload.venueName)) {
         return jsonResponse_({ ok: false, error: 'Contact name, email, and venue name are required.' });
+      }
+      if (String(payload.termsAccepted || '').toLowerCase() !== 'yes') {
+        return jsonResponse_({
+          ok: false,
+          error: 'You must agree to the Venue Partner Terms & Conditions before submitting.',
+        });
       }
       const sheet = getOrCreateSheet_(ss, SHEETS.venue);
       sheet.appendRow([
@@ -207,6 +231,8 @@ function doPost(e) {
         safe_(payload.capacity),
         safe_(payload.facilities),
         safe_(payload.notes),
+        safe_(payload.termsAccepted),
+        safe_(payload.termsAcceptedAt),
         safe_(payload.sourceUrl),
       ]);
       return jsonResponse_({ ok: true, sheet: SHEETS.venue.name });
@@ -215,6 +241,12 @@ function doPost(e) {
     if (type === 'volunteer') {
       if (!hasText_(payload.name) || !hasText_(payload.email) || !hasText_(payload.role)) {
         return jsonResponse_({ ok: false, error: 'Name, email, and preferred role are required.' });
+      }
+      if (String(payload.termsAccepted || '').toLowerCase() !== 'yes') {
+        return jsonResponse_({
+          ok: false,
+          error: 'You must agree to the Volunteer & Support Terms before submitting.',
+        });
       }
       const sheet = getOrCreateSheet_(ss, SHEETS.volunteer);
       sheet.appendRow([
@@ -226,6 +258,8 @@ function doPost(e) {
         safe_(payload.role),
         safe_(payload.experience),
         safe_(payload.notes),
+        safe_(payload.termsAccepted),
+        safe_(payload.termsAcceptedAt),
         safe_(payload.sourceUrl),
       ]);
       return jsonResponse_({ ok: true, sheet: SHEETS.volunteer.name });

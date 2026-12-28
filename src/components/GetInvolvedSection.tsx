@@ -39,6 +39,12 @@ const ICONS: Record<InvolvementType, typeof Mic> = {
   'Volunteer / Sponsor': Handshake,
 };
 
+const TERMS_CONFIG: Record<InvolvementType, { label: string; href: string }> = {
+  'Speak at an Event': { label: 'Speaker Terms & Conditions', href: '#/speaker-terms' },
+  'Support with a Venue': { label: 'Venue Partner Terms & Conditions', href: '#/venue-terms' },
+  'Volunteer / Sponsor': { label: 'Volunteer & Support Terms', href: '#/volunteer-terms' },
+};
+
 const FORMAT_OPTIONS = [
   '20 min lightning talk',
   '45 min deep dive',
@@ -57,7 +63,11 @@ const VOLUNTEER_ROLES = [
   'Refreshments / Badges / Swag Support',
 ];
 
-export function GetInvolvedSection() {
+interface GetInvolvedSectionProps {
+  onOpenSpeakersPage?: () => void;
+}
+
+export function GetInvolvedSection(_props: GetInvolvedSectionProps) {
   const [modalType, setModalType] = useState<InvolvementType | null>(null);
 
   // Shared fields
@@ -73,6 +83,9 @@ export function GetInvolvedSection() {
   const [format, setFormat] = useState(FORMAT_OPTIONS[0]);
   const [experienceLevel, setExperienceLevel] = useState(EXPERIENCE_LEVELS[0]);
   const [summaryText, setSummaryText] = useState('');
+  const [bio, setBio] = useState('');
+  const [avRequirements, setAvRequirements] = useState('');
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   // Venue fields
   const [venueName, setVenueName] = useState('');
@@ -111,6 +124,9 @@ export function GetInvolvedSection() {
     setFormat(FORMAT_OPTIONS[0]);
     setExperienceLevel(EXPERIENCE_LEVELS[0]);
     setSummaryText('');
+    setBio('');
+    setAvRequirements('');
+    setTermsAccepted(false);
     setVenueName('');
     setAddress('');
     setCapacity('');
@@ -146,7 +162,11 @@ export function GetInvolvedSection() {
           format,
           experienceLevel,
           summary: summaryText.trim(),
+          bio: bio.trim(),
+          avRequirements: avRequirements.trim(),
           notes: notes.trim(),
+          termsAccepted: termsAccepted ? 'Yes' : 'No',
+          termsAcceptedAt: termsAccepted ? new Date().toISOString() : '',
           sourceUrl,
         },
       };
@@ -167,6 +187,8 @@ export function GetInvolvedSection() {
           capacity: capacity.trim(),
           facilities: facilities.trim(),
           notes: notes.trim(),
+          termsAccepted: termsAccepted ? 'Yes' : 'No',
+          termsAcceptedAt: termsAccepted ? new Date().toISOString() : '',
           sourceUrl,
         },
       };
@@ -184,6 +206,8 @@ export function GetInvolvedSection() {
         role,
         experience: priorExperience.trim(),
         notes: notes.trim(),
+        termsAccepted: termsAccepted ? 'Yes' : 'No',
+        termsAcceptedAt: termsAccepted ? new Date().toISOString() : '',
         sourceUrl,
       },
     };
@@ -201,6 +225,14 @@ export function GetInvolvedSection() {
 
     setSubmitting(true);
     setErrorMsg(null);
+
+    if (!termsAccepted) {
+      setSubmitting(false);
+      setErrorMsg(
+        `Please agree to the ${TERMS_CONFIG[modalType].label} and Privacy Policy before submitting.`
+      );
+      return;
+    }
 
     const { successCopy, data } = buildPayload();
     const readable = `IBM UG Amravati — ${modalType}\n${buildReadableText(data)}`;
@@ -582,7 +614,7 @@ export function GetInvolvedSection() {
 
                         <div>
                           <label htmlFor="inv-summary" className={LABEL_CLASS}>
-                            Talk summary &amp; short bio *
+                            Session abstract / key takeaways *
                           </label>
                           <textarea
                             id="inv-summary"
@@ -590,8 +622,37 @@ export function GetInvolvedSection() {
                             rows={3}
                             value={summaryText}
                             onChange={(e) => setSummaryText(e.target.value)}
-                            placeholder="What attendees will learn and a line about you..."
+                            placeholder="What attendees will learn and what demo/code you plan to show..."
                             className={TEXTAREA_CLASS}
+                          />
+                        </div>
+
+                        <div>
+                          <label htmlFor="inv-bio" className={LABEL_CLASS}>
+                            Short speaker bio *
+                          </label>
+                          <textarea
+                            id="inv-bio"
+                            required
+                            rows={2}
+                            value={bio}
+                            onChange={(e) => setBio(e.target.value)}
+                            placeholder="2–3 lines introducing yourself and what you build..."
+                            className={TEXTAREA_CLASS}
+                          />
+                        </div>
+
+                        <div>
+                          <label htmlFor="inv-av" className={LABEL_CLASS}>
+                            Technical / AV requirements
+                          </label>
+                          <input
+                            id="inv-av"
+                            type="text"
+                            value={avRequirements}
+                            onChange={(e) => setAvRequirements(e.target.value)}
+                            placeholder="HDMI, Wi-Fi for live demo, mic..."
+                            className={INPUT_CLASS}
                           />
                         </div>
                       </div>
@@ -708,6 +769,49 @@ export function GetInvolvedSection() {
                         placeholder="Preferred dates, weekends, or anything else we should know..."
                         className={TEXTAREA_CLASS}
                       />
+                    </div>
+
+                    <div className="border border-[#e0e0e0] bg-[#f4f4f4] p-4">
+                      {errorMsg && (
+                        <p className="mb-3 flex items-start gap-2 text-[12.5px] text-[#da1e28]">
+                          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
+                          <span>{errorMsg}</span>
+                        </p>
+                      )}
+                      <label
+                        htmlFor="inv-terms-checkbox"
+                        className="flex cursor-pointer items-start gap-3"
+                      >
+                        <input
+                          id="inv-terms-checkbox"
+                          type="checkbox"
+                          required
+                          checked={termsAccepted}
+                          onChange={(e) => setTermsAccepted(e.target.checked)}
+                          className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#0f62fe]"
+                        />
+                        <span className="text-[13px] leading-[1.55] text-[#161616]">
+                          I agree to the{' '}
+                          <a
+                            href={TERMS_CONFIG[modalType].href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-[#0f62fe] underline underline-offset-4 hover:text-[#0043ce]"
+                          >
+                            {TERMS_CONFIG[modalType].label}
+                          </a>{' '}
+                          and{' '}
+                          <a
+                            href="#/privacy"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="font-medium text-[#0f62fe] underline underline-offset-4 hover:text-[#0043ce]"
+                          >
+                            Privacy Policy
+                          </a>
+                          .
+                        </span>
+                      </label>
                     </div>
                   </div>
 

@@ -12,9 +12,17 @@ const SOCIAL_LINKS = [
 
 interface FooterProps {
   onOpenPrivacy: () => void;
+  onOpenSpeakerTerms: () => void;
+  onOpenVenueTerms: () => void;
+  onOpenVolunteerTerms: () => void;
 }
 
-export function Footer({ onOpenPrivacy }: FooterProps) {
+export function Footer({
+  onOpenPrivacy,
+  onOpenSpeakerTerms,
+  onOpenVenueTerms,
+  onOpenVolunteerTerms,
+}: FooterProps) {
   return (
     <footer id="links" className="bg-[#161616] text-white">
       {/* Useful links strip */}
@@ -62,6 +70,30 @@ export function Footer({ onOpenPrivacy }: FooterProps) {
               className="cursor-pointer text-[#78a9ff] underline underline-offset-4 hover:text-[#a6c8ff]"
             >
               Privacy Policy
+            </button>{' '}
+            ·{' '}
+            <button
+              type="button"
+              onClick={onOpenSpeakerTerms}
+              className="cursor-pointer text-[#78a9ff] underline underline-offset-4 hover:text-[#a6c8ff]"
+            >
+              Speaker Terms
+            </button>{' '}
+            ·{' '}
+            <button
+              type="button"
+              onClick={onOpenVenueTerms}
+              className="cursor-pointer text-[#78a9ff] underline underline-offset-4 hover:text-[#a6c8ff]"
+            >
+              Venue Terms
+            </button>{' '}
+            ·{' '}
+            <button
+              type="button"
+              onClick={onOpenVolunteerTerms}
+              className="cursor-pointer text-[#78a9ff] underline underline-offset-4 hover:text-[#a6c8ff]"
+            >
+              Volunteer Terms
             </button>
           </p>
         </div>
